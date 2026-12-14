@@ -43,6 +43,14 @@ One page, no account, no app.
 4. Send the link to your group. The trip (day, trains, names) is carried in the link itself. Each friend opens it, sees who is going and how many seats are left, adds their name and passes it on.
 5. When four seats fill, the taxi is full and the page tells everyone to book their own train.
 
+The page is built around three things a person can watch:
+
+- **A station departure board.** The four trains are rows on a split-flap board. Tap a row to choose it. The board shows how many of the taxi's four seats are taken, and a large price display flips down as each seat fills.
+- **The day, drawn.** A scene of the route from Abu Dhabi to Tal Moreeb with a time slider. Drag it or press play and the train, the taxi, the sky and the lights of Liwa Village move through the chosen day, with a line saying what is happening and what it costs at that moment. It is a drawing, not a map, and says so.
+- **Why four.** A chart of cost per person for groups of 1 to 12. It falls until the taxi is full, jumps when a second car is needed, and falls again.
+
+A last panel, "What reaches Liwa", multiplies the same prices by a number of filled taxis and days that the reader sets. It is labelled as arithmetic, not a forecast.
+
 Nothing is stored on a server. Nobody is booked or charged by this page.
 
 ## 4. Impact and testable claims
@@ -100,7 +108,7 @@ node test_trip.js               # checks the cost and timetable logic
 To see an invite as a friend would, open:
 `index.html#d=2026-12-26&o=1410&r=0055&v=1&n=Evan|Sara|Arjun`
 
-Files: `index.html`, `styles.css`, `app.js` (the page), `trip.js` (cost and timetable logic), `data.js` (every number and its source), `test_trip.js`.
+Files: `index.html`, `styles.css`, `app.js` (the page), `flaps.js` (the split-flap board), `scene.js` (the drawn day), `trip.js` (cost and timetable logic), `data.js` (every number and its source), `test_trip.js`.
 
 Tools: plain HTML, CSS and JavaScript. Written during the hackathon with AI coding assistants (Claude and Codex), directed and reviewed by the team.
 

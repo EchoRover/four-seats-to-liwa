@@ -5,108 +5,194 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Four Seats to Liwa</title>
 <meta name="description" content="The train reaches Liwa. The taxi from the station costs the same full or empty. Fill four seats and go together.">
+<meta name="theme-color" content="#0d1017">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <main>
 
-<header class="hero">
-  <h1>Four Seats to Liwa</h1>
-  <p class="lede">Abu Dhabi to Liwa without a car. The train gets you to Liwa Station for about Dh59. The festival is a taxi ride further, and that taxi costs <strong>Dh100 return whether one person is in it or four</strong>. Fill the four seats and everyone pays less.</p>
-  <div class="split" aria-label="Cost of the day trip alone and in a full taxi">
-    <div class="split-side">
-      <span class="split-label">alone</span>
-      <span class="split-number" id="hero-alone">Dh243</span>
-    </div>
-    <div class="split-arrow" aria-hidden="true">&rarr;</div>
-    <div class="split-side good">
-      <span class="split-label">four sharing</span>
-      <span class="split-number" id="hero-four">Dh168</span>
-    </div>
-  </div>
-  <p class="fine">On the Dh59 trains: Dh118 train, Dh100 taxi, Dh25 Liwa Village entry. The 14:10 was Dh79 when checked. <a href="#sources">Where these numbers come from</a>.</p>
+<header class="top">
+  <h1>Four Seats <span>to Liwa</span></h1>
+  <p class="lede">Abu Dhabi to Liwa without a car. The train is about Dh59. The taxi from Liwa Station to the festival is <strong>Dh100 return, full or empty</strong>. Fill its four seats and everyone pays less.</p>
 </header>
 
-<section id="invite" class="card invite" hidden>
-  <p class="kicker" id="invite-kicker">You are invited</p>
+<section class="invite" id="invite" hidden>
   <h2 id="invite-title"></h2>
   <p id="invite-line"></p>
+  <a class="button" href="#seats">Take a seat</a>
 </section>
 
-<section class="card" id="planner">
-  <h2><span class="step">1</span> Pick the day</h2>
+<section class="departures" aria-labelledby="departures-title">
+  <div class="board-frame">
+    <div class="board-head">
+      <h2 id="departures-title">Departures · Abu Dhabi</h2>
+      <span class="board-clock" id="board-day"></span>
+    </div>
+    <div class="board" id="board-out"></div>
+    <p class="board-hint">Tap a row to choose your train. Columns: leaves, to, arrives, fare from, seats taken.</p>
+  </div>
+
+  <div class="price">
+    <div class="price-now">
+      <span class="price-label" id="price-label">each, right now</span>
+      <div class="price-flaps" id="price-flaps" aria-hidden="true"></div>
+      <span class="sr-only" id="price-spoken" aria-live="polite"></span>
+    </div>
+    <dl class="price-compare">
+      <div><dt>alone</dt><dd id="price-alone"></dd></div>
+      <div><dt>taxi full</dt><dd id="price-full" class="good"></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>The day</h2>
   <div class="days" id="days" role="listbox" aria-label="Day of the trip"></div>
 
-  <h2><span class="step">2</span> Pick the trains</h2>
-  <div class="trains">
-    <div>
-      <h3>Abu Dhabi to Liwa</h3>
-      <div class="choices" id="outbound"></div>
-    </div>
-    <div>
-      <h3>Liwa to Abu Dhabi</h3>
-      <div class="choices" id="inbound"></div>
-    </div>
+  <div class="board-frame back">
+    <div class="board-head"><h3>Back to Abu Dhabi · from Liwa</h3></div>
+    <div class="board" id="board-back"></div>
   </div>
   <label class="toggle"><input type="checkbox" id="with-village" checked> Include Liwa Village entry (Dh25)</label>
   <p class="warn" id="trip-warning" hidden></p>
 </section>
 
-<section class="card" id="seats-card">
-  <h2><span class="step">3</span> Fill the seats</h2>
-  <p class="muted" id="seats-intro">One taxi from Liwa Station seats four. Put your first name on a seat, then send the link to the people you want with you.</p>
+<section class="panel scene-panel">
+  <div class="scene-head">
+    <h2>Watch the day</h2>
+    <button type="button" class="button small" id="play">Play the day</button>
+  </div>
+  <svg id="scene" viewBox="0 0 1000 360" role="img" aria-labelledby="scene-caption" preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop id="sky-top" offset="0" stop-color="#0b1026"/>
+        <stop id="sky-bottom" offset="1" stop-color="#1a2140"/>
+      </linearGradient>
+    </defs>
+    <rect width="1000" height="360" fill="url(#sky)"/>
+    <g id="stars" fill="#fff">
+      <circle cx="70" cy="40" r="1.3"/><circle cx="160" cy="90" r="1"/><circle cx="240" cy="30" r="1.4"/>
+      <circle cx="330" cy="70" r="1"/><circle cx="420" cy="26" r="1.2"/><circle cx="505" cy="96" r="1"/>
+      <circle cx="590" cy="44" r="1.5"/><circle cx="680" cy="80" r="1"/><circle cx="760" cy="30" r="1.2"/>
+      <circle cx="850" cy="62" r="1"/><circle cx="930" cy="36" r="1.4"/><circle cx="965" cy="104" r="1"/>
+      <circle cx="120" cy="140" r="0.9"/><circle cx="470" cy="150" r="0.9"/><circle cx="720" cy="135" r="0.9"/>
+    </g>
+    <circle id="sun" r="22" fill="#ffd27a"/>
+    <circle id="moon" r="13" fill="#e9ecf5"/>
+
+    <g id="city" fill="#141a26">
+      <rect x="22" y="214" width="20" height="66"/><rect x="46" y="188" width="16" height="92"/>
+      <rect x="66" y="226" width="22" height="54"/><rect x="92" y="170" width="14" height="110"/>
+      <rect x="110" y="206" width="24" height="74"/><rect x="138" y="236" width="18" height="44"/>
+    </g>
+    <path id="dunes-far" d="M520 280 C600 246 660 262 720 244 C790 222 840 176 890 150 C930 170 970 214 1000 226 L1000 280 Z" fill="#8c5a2b"/>
+    <path id="dunes-near" d="M640 280 C720 262 780 268 840 244 C880 228 930 236 1000 258 L1000 280 Z" fill="#6f4520"/>
+    <rect id="ground" x="0" y="280" width="1000" height="80" fill="#1b1410"/>
+
+    <g id="village" opacity="0">
+      <path d="M800 252 Q825 262 850 252 Q875 262 900 252" fill="none" stroke="#3b2c1c" stroke-width="1"/>
+      <g fill="#ffcf5c">
+        <circle cx="806" cy="254" r="2.4"/><circle cx="820" cy="257" r="2.4"/><circle cx="834" cy="256" r="2.4"/>
+        <circle cx="850" cy="252" r="2.4"/><circle cx="866" cy="256" r="2.4"/><circle cx="880" cy="257" r="2.4"/><circle cx="894" cy="254" r="2.4"/>
+      </g>
+      <rect x="812" y="262" width="16" height="18" fill="#c9773a"/><rect x="842" y="258" width="20" height="22" fill="#e0a04a"/><rect x="874" y="264" width="14" height="16" fill="#c9773a"/>
+    </g>
+
+    <line x1="90" y1="282" x2="610" y2="282" stroke="#c9ccd4" stroke-width="3"/>
+    <line x1="90" y1="282" x2="610" y2="282" stroke="#1b1410" stroke-width="3" stroke-dasharray="2 10"/>
+    <line x1="610" y1="282" x2="852" y2="282" stroke="#e9b25a" stroke-width="2" stroke-dasharray="3 7"/>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#d8dbe3" text-anchor="middle">
+      <circle cx="90" cy="282" r="6" fill="#ffb000"/><text x="90" y="310">ABU DHABI</text>
+      <circle cx="400" cy="282" r="4" fill="#c9ccd4"/><text x="400" y="310" fill="#9aa2b1">MADINAT ZAYED</text>
+      <circle cx="610" cy="282" r="6" fill="#ffb000"/><text x="610" y="310">LIWA STATION</text>
+      <circle cx="852" cy="282" r="6" fill="#3ddc84"/><text x="852" y="310">TAL MOREEB</text>
+      <text x="250" y="334" fill="#9aa2b1">train · 1 h 20 min</text>
+      <text x="731" y="334" fill="#9aa2b1">taxi · Dh50 each way</text>
+    </g>
+
+    <g id="train">
+      <rect x="-30" y="262" width="60" height="16" rx="5" fill="#e8e6df"/>
+      <rect x="-24" y="266" width="9" height="6" rx="1" fill="#1f2a44"/><rect x="-11" y="266" width="9" height="6" rx="1" fill="#1f2a44"/>
+      <rect x="2" y="266" width="9" height="6" rx="1" fill="#1f2a44"/><rect x="15" y="266" width="9" height="6" rx="1" fill="#1f2a44"/>
+      <rect x="-30" y="274" width="60" height="3" fill="#b23a2a"/>
+    </g>
+    <g id="taxi">
+      <rect x="-13" y="268" width="26" height="10" rx="3" fill="#ffb000"/>
+      <rect x="-7" y="262" width="14" height="7" rx="2" fill="#ffb000"/>
+      <circle cx="-7" cy="279" r="2.6" fill="#111"/><circle cx="7" cy="279" r="2.6" fill="#111"/>
+    </g>
+    <g id="group"></g>
+  </svg>
+  <div class="scrub">
+    <output id="scene-time" for="scrubber">14:10</output>
+    <input type="range" id="scrubber" min="360" max="1620" step="5" value="830" aria-label="Time of day">
+  </div>
+  <p class="caption" id="scene-caption"></p>
+  <p class="fine">A drawing, not a map. The taxi ride is drawn as 30 minutes; we have not timed it.</p>
+</section>
+
+<section class="panel" id="seats">
+  <h2>Fill the taxi</h2>
+  <p class="muted" id="seats-intro"></p>
   <div class="taxis" id="taxis"></div>
   <form id="join" autocomplete="off">
     <label for="name">Your first name</label>
     <div class="join-row">
       <input id="name" name="name" maxlength="24" placeholder="First name" required>
-      <button type="submit" id="join-button">Take a seat</button>
+      <button type="submit" class="button" id="join-button">Take a seat</button>
     </div>
   </form>
   <p class="status" id="seat-status"></p>
   <div class="share" id="share" hidden>
-    <a class="button whatsapp" id="share-whatsapp" target="_blank" rel="noopener">Send to a group on WhatsApp</a>
+    <a class="button go" id="share-whatsapp" target="_blank" rel="noopener">Send to a group on WhatsApp</a>
     <button type="button" class="button ghost" id="share-copy">Copy the trip link</button>
-    <p class="fine">The trip lives in the link. Nothing is stored on a server, and nobody is booked: each person buys their own train ticket.</p>
+    <p class="fine">The trip lives in the link. Nothing is stored on a server and nobody is booked: each person buys their own train ticket.</p>
   </div>
 </section>
 
-<section class="card">
-  <h2>What each person pays</h2>
-  <p class="muted">The train fare does not change with the group. The taxi does.</p>
-  <div class="bars" id="bars" role="img" aria-label="Cost per person for groups of one to eight"></div>
+<section class="panel">
+  <h2>Why four</h2>
+  <p class="muted">The train fare is the same for everyone. The taxi is one price per car, so the cost per person drops until the car is full, jumps when a second car is needed, and drops again.</p>
+  <svg id="curve" viewBox="0 0 640 260" role="img" aria-label="Cost per person for groups of one to twelve"></svg>
   <dl class="breakdown" id="breakdown"></dl>
 </section>
 
-<section class="card">
-  <h2>The day, hour by hour</h2>
-  <ol class="timeline" id="timeline"></ol>
-  <a class="button" id="book-train" href="https://book.etihadrail.ae/" target="_blank" rel="noopener">Check times and book on Etihad Rail</a>
+<section class="panel">
+  <h2>What reaches Liwa</h2>
+  <p class="muted">Move the sliders. This is arithmetic on the prices above, not a forecast: nobody has made this trip through this page yet.</p>
+  <div class="model">
+    <label>Taxis filled each day <output id="m-taxis-out">3</output>
+      <input type="range" id="m-taxis" min="1" max="25" value="3"></label>
+    <label>Days <output id="m-days-out">10</output>
+      <input type="range" id="m-days" min="1" max="25" value="10"></label>
+  </div>
+  <div class="model-out">
+    <div><b id="m-visitors"></b><span>visitors who came without a car</span></div>
+    <div><b id="m-taxi"></b><span>in fares to drivers at Liwa Station</span></div>
+    <div><b id="m-village"></b><span>in Liwa Village entry</span></div>
+  </div>
+  <p class="fine">Food, rides and anything bought from a stall are on top and are not estimated.</p>
 </section>
 
-<section class="card">
-  <h2>What stays in Liwa</h2>
-  <p class="muted">For the group on this page, on these prices:</p>
-  <ul class="stays" id="stays"></ul>
-  <p class="fine">Food, rides and anything bought from a stall are on top, and are not estimated here.</p>
-</section>
-
-<section class="card" id="sources">
+<section class="panel" id="sources">
   <h2>Where the numbers come from, and what we do not know</h2>
   <ul class="sources">
-    <li>Train times, the "from Dh59" fare, the Dh79 fare seen on the 14:10, the taxi price of about Dh50 each way, no festival shuttle from the station, Liwa Village entry and hours, and the Dh243 solo day trip: <a href="https://www.khaleejtimes.com/uae/transport/liwa-festival-tickets-train-taxi-fares-food-guide" target="_blank" rel="noopener">Khaleej Times, 11 Dec 2026</a>. Their reporter asked taxi drivers at Liwa Station.</li>
+    <li>Train times, the "from Dh59" fare, Dh79 seen on the 14:10, about Dh50 per taxi each way, no festival shuttle from the station, Liwa Village entry and hours, and Dh243 for a solo day trip: <a href="https://www.khaleejtimes.com/uae/transport/liwa-festival-tickets-train-taxi-fares-food-guide" target="_blank" rel="noopener">Khaleej Times, 11 Dec 2026</a>. Their reporter asked taxi drivers at Liwa Station.</li>
     <li>The festival timetable runs 10 Dec 2026 to 3 Jan 2027, four trains each way: <a href="https://liwainternationalfestival.ae/en/plan-your-visit" target="_blank" rel="noopener">Liwa International Festival, Plan your visit</a>.</li>
-    <li>Fares move with demand. Treat every price here as a starting price and check Etihad Rail before you book.</li>
-    <li>We have not ridden this route ourselves yet. The taxi price is a reported figure, not a meter reading, and we do not know how many taxis wait at the station late at night.</li>
+    <li>Fares move with demand. Every price here is a starting price. Check <a href="https://book.etihadrail.ae/" target="_blank" rel="noopener">Etihad Rail</a> before you book.</li>
+    <li>We have not ridden this route ourselves yet. The taxi price is a reported figure, not a meter reading, and we do not know how many taxis wait at the station after midnight.</li>
     <li>The 09:40 train back is left out because it only works with an overnight stay.</li>
   </ul>
-  <p class="fine">Built for Tatweer Hackathon Edition 2, Track 2: Community. Open source. <a id="repo-link" href="https://github.com/EchoRover/four-seats-to-liwa">Code and evidence</a>.</p>
+  <p class="fine">Built for Tatweer Hackathon Edition 2, Track 2: Community. Open source. <a href="https://github.com/EchoRover/four-seats-to-liwa">Code and evidence</a>.</p>
 </section>
 
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <script src="data.js"></script>
 <script src="trip.js"></script>
+<script src="flaps.js"></script>
+<script src="scene.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
