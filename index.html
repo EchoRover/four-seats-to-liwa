@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four Seats to Liwa</title>
+<meta name="description" content="The train reaches Liwa. The taxi from the station costs the same full or empty. Fill four seats and go together.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <p class="kicker">Abu Dhabi to Liwa by train, without a car</p>
+  <h1>Four Seats to Liwa</h1>
+  <p class="lede">The train gets you to Liwa Station for about Dh59. The festival is a taxi ride further, and that taxi costs <strong>Dh100 return whether one person is in it or four</strong>. Fill the four seats and everyone pays less.</p>
+  <div class="split" aria-label="Cost of the day trip alone and in a full taxi">
+    <div class="split-side">
+      <span class="split-label">alone</span>
+      <span class="split-number" id="hero-alone">Dh243</span>
+    </div>
+    <div class="split-arrow" aria-hidden="true">&rarr;</div>
+    <div class="split-side good">
+      <span class="split-label">four sharing</span>
+      <span class="split-number" id="hero-four">Dh168</span>
+    </div>
+  </div>
+  <p class="fine">On the Dh59 trains: Dh118 train, Dh100 taxi, Dh25 Liwa Village entry. The 14:10 was Dh79 when checked. <a href="#sources">Where these numbers come from</a>.</p>
+</header>
+
+<section id="invite" class="card invite" hidden>
+  <p class="kicker" id="invite-kicker">You are invited</p>
+  <h2 id="invite-title"></h2>
+  <p id="invite-line"></p>
+</section>
+
+<section class="card" id="planner">
+  <h2><span class="step">1</span> Pick the day</h2>
+  <div class="days" id="days" role="listbox" aria-label="Day of the trip"></div>
+
+  <h2><span class="step">2</span> Pick the trains</h2>
+  <div class="trains">
+    <div>
+      <h3>Abu Dhabi to Liwa</h3>
+      <div class="choices" id="outbound"></div>
+    </div>
+    <div>
+      <h3>Liwa to Abu Dhabi</h3>
+      <div class="choices" id="inbound"></div>
+    </div>
+  </div>
+  <label class="toggle"><input type="checkbox" id="with-village" checked> Include Liwa Village entry (Dh25)</label>
+  <p class="warn" id="trip-warning" hidden></p>
+</section>
+
+<section class="card" id="seats-card">
+  <h2><span class="step">3</span> Fill the seats</h2>
+  <p class="muted" id="seats-intro">One taxi from Liwa Station seats four. Put your first name on a seat, then send the link to the people you want with you.</p>
+  <div class="taxis" id="taxis"></div>
+  <form id="join" autocomplete="off">
+    <label for="name">Your first name</label>
+    <div class="join-row">
+      <input id="name" name="name" maxlength="24" placeholder="First name" required>
+      <button type="submit" id="join-button">Take a seat</button>
+    </div>
+  </form>
+  <p class="status" id="seat-status"></p>
+  <div class="share" id="share" hidden>
+    <a class="button whatsapp" id="share-whatsapp" target="_blank" rel="noopener">Send to a group on WhatsApp</a>
+    <button type="button" class="button ghost" id="share-copy">Copy the trip link</button>
+    <p class="fine">The trip lives in the link. Nothing is stored on a server, and nobody is booked: each person buys their own train ticket.</p>
+  </div>
+</section>
+
+<section class="card">
+  <h2>What each person pays</h2>
+  <p class="muted">The train fare does not change with the group. The taxi does.</p>
+  <div class="bars" id="bars" role="img" aria-label="Cost per person for groups of one to eight"></div>
+  <dl class="breakdown" id="breakdown"></dl>
+</section>
+
+<section class="card">
+  <h2>The day, hour by hour</h2>
+  <ol class="timeline" id="timeline"></ol>
+  <a class="button" id="book-train" href="https://book.etihadrail.ae/" target="_blank" rel="noopener">Check times and book on Etihad Rail</a>
+</section>
+
+<section class="card">
+  <h2>What stays in Liwa</h2>
+  <p class="muted">For the group on this page, on these prices:</p>
+  <ul class="stays" id="stays"></ul>
+  <p class="fine">Food, rides and anything bought from a stall are on top, and are not estimated here.</p>
+</section>
+
+<section class="card" id="sources">
+  <h2>Where the numbers come from, and what we do not know</h2>
+  <ul class="sources">
+    <li>Train times, the "from Dh59" fare, the Dh79 fare seen on the 14:10, the taxi price of about Dh50 each way, no festival shuttle from the station, Liwa Village entry and hours, and the Dh243 solo day trip: <a href="https://www.khaleejtimes.com/uae/transport/liwa-festival-tickets-train-taxi-fares-food-guide" target="_blank" rel="noopener">Khaleej Times, 11 Dec 2026</a>. Their reporter asked taxi drivers at Liwa Station.</li>
+    <li>The festival timetable runs 10 Dec 2026 to 3 Jan 2027, four trains each way: <a href="https://liwainternationalfestival.ae/en/plan-your-visit" target="_blank" rel="noopener">Liwa International Festival, Plan your visit</a>.</li>
+    <li>Fares move with demand. Treat every price here as a starting price and check Etihad Rail before you book.</li>
+    <li>We have not ridden this route ourselves yet. The taxi price is a reported figure, not a meter reading, and we do not know how many taxis wait at the station late at night.</li>
+    <li>The 09:40 train back is left out because it only works with an overnight stay.</li>
+  </ul>
+  <p class="fine">Built for Tatweer Hackathon Edition 2, Track 2: Community. Open source. <a id="repo-link" href="https://github.com/EchoRover/four-seats-to-liwa">Code and evidence</a>.</p>
+</section>
+
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script src="data.js"></script>
+<script src="trip.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
