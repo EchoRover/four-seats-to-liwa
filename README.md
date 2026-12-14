@@ -87,6 +87,8 @@ What we do not claim: that anyone has travelled, that any money has reached Liwa
 - Train times, the "from Dh59" fare, Dh79 seen on the 14:10, about Dh50 per taxi each way as told by drivers at Liwa Station, no festival shuttle, Liwa Village entry Dh25 and opening hours, Dh243 for a solo day trip: [Khaleej Times, 11 Dec 2026](https://www.khaleejtimes.com/uae/transport/liwa-festival-tickets-train-taxi-fares-food-guide).
 - Festival timetable dates and "taxis will be available at Liwa Station": [Liwa International Festival, Plan your visit](https://liwainternationalfestival.ae/en/plan-your-visit).
 
+- Our own cross-check of the taxi price: Liwa Station (23.12027, 53.81871) to the Tal Moreeb festival pin is 25.6 km and about 26 minutes by road (Google Maps, 14 Dec 2026). The published [Abu Dhabi taxi tariff](https://admobility.gov.ae/taxi-fares) of about Dh5 flagfall plus Dh1.82 per km gives about Dh52 one way, in line with the drivers' Dh50. This is arithmetic on a tariff, not a fare we paid.
+
 **From us:**
 
 - `node test_trip.js` checks that the page's arithmetic reproduces the Dh243 solo figure and the timetable rules.
